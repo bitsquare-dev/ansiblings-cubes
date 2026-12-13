@@ -35,7 +35,7 @@ has to be linked or copied.
 
 | Area       | Cube ids                                                            |
 | ---------- | ------------------------------------------------------------------- |
-| admin      | `admin:cockpit`, `admin:hostname`, `admin:locale`                    |
+| admin      | `admin:diagnostics`, `admin:hostname`, `admin:locale`                |
 | packages   | `apt:essentials`, `apt:install`                                      |
 | hardening  | `armor:fail2ban`, `armor:ssh`, `armor:ufw`                           |
 | web        | `caddy`, `caddy:spa`                                                 |
