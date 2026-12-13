@@ -56,4 +56,16 @@ You can check the status of your WiFi connections on the target host with:
 ```bash
 nmcli connection show
 nmcli device status
+
+
+nmcli dev wifi rescan # update wifi list for device
+ncmli dev wifi list # list all available wifi
+
+# commands to add a new wifi connection
+nmcli con add type wifi ifname wlan0 con-name <NAME> ssid "<SSID>"
+nmcli con modify <NAME> wifi-sec.key-mgmt wpa-psk wifi-sec.psk "<PASSWORD>"
+nmcli con modify <NAME> connection.autoconnect no # or yes :-)
+nmcli con up <NAME>
+
+
 ```
