@@ -59,7 +59,14 @@ the run, so a project switching to the submodule removes
 Clone such a project with `git clone --recurse-submodules`, or run
 `git submodule update --init` in an existing clone. To move it to the newest
 cubes, run `git submodule update --remote ansiblings-cubes` and commit the new
-submodule pointer.
+submodule pointer. To stay on what has been released instead, check out a
+version tag and commit that pointer:
+
+```sh
+git -C ansiblings-cubes fetch --tags
+git -C ansiblings-cubes checkout v1.0.2
+git add ansiblings-cubes && git commit -m "ansiblings-cubes: v1.0.2"
+```
 
 The HTTPS URL lets anyone clone without credentials, CI runners included. To
 push cube changes from a submodule checkout over SSH, give it an SSH push URL:
@@ -106,6 +113,11 @@ is where `@bitsquare/nopy-cubes-core` is versioned and published from. A change
 pushed here reaches npm when that workspace moves its submodule pointer and
 releases. A project using the submodule gets it as soon as it updates its own
 pointer.
+
+Each release is tagged here as `v<version>`, on the commit whose files were
+published, so `git tag` lists exactly the versions that are on npm. The
+workspace's release script commits the version bump in this repository, tags
+it and pushes both before it releases anything itself.
 
 ## License
 
