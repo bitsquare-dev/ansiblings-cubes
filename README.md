@@ -31,6 +31,40 @@ Then name it in `.nopyrc.json`:
 and scans its `cubes/` directory exactly as it scans a `cubeDirs` entry. Nothing
 has to be linked or copied.
 
+## Or: as a git submodule
+
+To skip the registry, add this repository to the project as a git submodule and
+list its `cubes/` directory under `cubeDirs`:
+
+```sh
+git submodule add -b main https://github.com/bitsquare-dev/ansiblings-cubes.git ansiblings-cubes
+```
+
+```json
+{
+  "hosts": ["web-1"],
+  "cubeDirs": ["./ansiblings-cubes/cubes"]
+}
+```
+
+The project then runs whichever commit it has pinned, published or not. There
+is nothing to install: the manifests import `@bitsquare/nopy-cubes` and `zod`,
+and nopy (1.0.1 or later) supplies both when the directory has no
+`node_modules` of its own.
+
+Use one way or the other, not both. The same cube id from two sources aborts
+the run, so a project switching to the submodule removes
+`@bitsquare/nopy-cubes-core` from `cubePackages` and from `package.json`.
+
+Clone such a project with `git clone --recurse-submodules`, or run
+`git submodule update --init` in an existing clone. To move it to the newest
+cubes, run `git submodule update --remote ansiblings-cubes` and commit the new
+submodule pointer.
+
+The HTTPS URL lets anyone clone without credentials, CI runners included. To
+push cube changes from a submodule checkout over SSH, give it an SSH push URL:
+`git -C ansiblings-cubes remote set-url --push origin git@github.com:bitsquare-dev/ansiblings-cubes.git`.
+
 ## What is in it
 
 | Area       | Cube ids                                                            |
@@ -62,6 +96,16 @@ Under pnpm the installed files are hardlinked into the global store, so a cube
 that writes next to its own `deploy.py` corrupts that store for every project on
 the machine. Cubes here write to `/tmp` or to the remote host, never to their
 own directory.
+
+## Where it is developed and released
+
+This repository is the source. It is also checked out as the submodule
+`packages/nopy-cubes-core` in the
+[ansiblings](https://gitea.bitsquare.dev/BitSquare/ansiblings) workspace, which
+is where `@bitsquare/nopy-cubes-core` is versioned and published from. A change
+pushed here reaches npm when that workspace moves its submodule pointer and
+releases. A project using the submodule gets it as soon as it updates its own
+pointer.
 
 ## License
 

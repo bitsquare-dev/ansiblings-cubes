@@ -14,12 +14,11 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://gitea.bitsquare.dev/BitSquare/ansiblings.git",
-    "directory": "packages/nopy-cubes-core"
+    "url": "git+https://github.com/bitsquare-dev/ansiblings-cubes.git"
   },
-  "homepage": "https://gitea.bitsquare.dev/BitSquare/ansiblings/src/branch/main/packages/nopy-cubes-core",
+  "homepage": "https://github.com/bitsquare-dev/ansiblings-cubes",
   "bugs": {
-    "url": "https://gitea.bitsquare.dev/BitSquare/ansiblings/issues"
+    "url": "https://github.com/bitsquare-dev/ansiblings-cubes/issues"
   },
   "engines": {
     "node": ">=22"
