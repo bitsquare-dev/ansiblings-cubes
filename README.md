@@ -6,16 +6,19 @@ base packages, users, SSH, firewalling, networking, web serving and runtimes.
 ## Install
 
 ```sh
+pnpm add -D @bitsquare/nopy-cubes-core
+```
+
+Releases come from npmjs. A snapshot of every commit to the workspace's `main`
+is on the Gitea registry instead, under the `main` tag:
+
+```sh
 pnpm add -D @bitsquare/nopy-cubes-core@main \
   --@bitsquare:registry=https://gitea.bitsquare.dev/api/packages/BitSquare/npm/
 ```
 
-**Both halves are required today.** This bundle has not been published to npmjs
-yet, so it comes from the Gitea registry — and that registry publishes no
-`latest` tag, so an *untagged* install resolves to nothing at all. Name `@main`
-(a snapshot of every commit) or `@next` (a prerelease) explicitly. Point the
-**scope** at Gitea rather than setting a bare `registry=`: Gitea serves
-`@bitsquare` only and does not proxy npmjs, so everything else must keep
+Point the **scope** at Gitea rather than setting a bare `registry=`: Gitea
+serves `@bitsquare` only and does not proxy npmjs, so everything else must keep
 resolving from there. Reading needs no token while the repository is public.
 
 Then name it in `.nopyrc.json`:
@@ -89,6 +92,11 @@ push cube changes from a submodule checkout over SSH, give it an SSH push URL:
 
 Run `nopy` and pick from the list, or `nopy -P` to print the pyinfra commands
 without executing them. Each cube directory has its own `README.md`.
+
+To write or change a cube, follow the `nopy-cubes` agent skill that ships in
+[`@bitsquare/nopy-cubes`](https://www.npmjs.com/package/@bitsquare/nopy-cubes)
+(`skills/nopy-cubes/`). It covers the contract, creating, modifying and
+reviewing a cube, and the checks the loader does not run.
 
 ## Cube ids are global
 
