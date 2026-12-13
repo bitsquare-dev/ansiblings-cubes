@@ -14,7 +14,7 @@ is on the Gitea registry instead, under the `main` tag:
 
 ```sh
 pnpm add -D @bitsquare/nopy-cubes-core@main \
-  --@bitsquare:registry=https://gitea.bitsquare.dev/api/packages/BitSquare/npm/
+  --@bitsquare:registry=https://bitsandbytes.bitsquare.dev/api/packages/BitSquare/npm/
 ```
 
 Point the **scope** at Gitea rather than setting a bare `registry=`: Gitea
@@ -116,7 +116,7 @@ own directory.
 
 This repository is the source. It is also checked out as the submodule
 `packages/nopy-cubes-core` in the
-[ansiblings](https://gitea.bitsquare.dev/BitSquare/ansiblings) workspace, which
+[ansiblings](https://bitsandbytes.bitsquare.dev/BitSquare/ansiblings) workspace, which
 is where `@bitsquare/nopy-cubes-core` is versioned and published from. A change
 pushed here reaches npm when that workspace moves its submodule pointer and
 releases. A project using the submodule gets it as soon as it updates its own
