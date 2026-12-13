@@ -44,7 +44,7 @@ has to be linked or copied.
 | runtimes   | `runtime:docker`, `runtime:nodevm`                                   |
 | services   | `service:autostart`                                                  |
 | ssh        | `ssh:authorize`, `ssh:keygen`, `ssh:keyman`                          |
-| users      | `user:add`, `user:edit`                                              |
+| users      | `user:add`, `user:edit`, `user:pwdless-sudo`                         |
 
 Run `nopy` and pick from the list, or `nopy -P` to print the pyinfra commands
 without executing them. Each cube directory has its own `README.md`.
