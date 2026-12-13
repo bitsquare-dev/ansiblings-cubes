@@ -59,7 +59,7 @@ nmcli device status
 
 
 nmcli dev wifi rescan # update wifi list for device
-ncmli dev wifi list # list all available wifi
+nmcli dev wifi list # list all available wifi
 
 # commands to add a new wifi connection
 nmcli con add type wifi ifname wlan0 con-name <NAME> ssid "<SSID>"
